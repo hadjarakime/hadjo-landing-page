@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadjara Kime — Communication · Branding · AI · Creativity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS — edit these to restyle the whole page ============ */
+  :root{
+    --ink:#15121F;
+    --ink-soft:#211C33;
+    --paper:#F5F2FB;
+    --paper-alt:#EBE6F7;
+    --signal:#5B4FF0;   /* AI / tech accent */
+    --spark:#FF6A4D;    /* creativity accent */
+    --muted:#6F6C82;
+    --muted-light:#B7B3CE;
+    --line:rgba(21,18,31,0.12);
+    --line-dark:rgba(245,242,251,0.14);
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Newsreader', serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-0.02em;}
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+  }
+  .eyebrow.on-dark{color:#9E97FF;}
+  .section-pad{padding:112px 0;}
+  @media (max-width:780px){ .section-pad{padding:76px 0;} .wrap{padding:0 22px;} }
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(245,242,251,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 32px;max-width:var(--maxw);margin:0 auto;
+  }
+  .mark{
+    font-family:var(--font-display);font-weight:700;font-size:19px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .mark .dot{width:8px;height:8px;border-radius:50%;background:var(--spark);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:0.02em;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:var(--font-mono);font-size:13px;padding:9px 16px;
+    background:var(--ink);color:var(--paper);border-radius:999px;
+  }
+  .nav-cta:hover{background:var(--signal);}
+  @media (max-width:780px){ .nav-links a:not(.nav-cta){display:none;} }
+
+  /* ============ HERO ============ */
+  .hero{
+    background:var(--ink);color:var(--paper);
+    padding:168px 0 96px;
+    position:relative;overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{
+    font-size:clamp(38px,5.4vw,64px);
+    line-height:1.04;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--spark);}
+  .hero-sub{
+    font-family:var(--font-body);font-size:19px;color:var(--muted-light);
+    max-width:46ch;margin-bottom:34px;
+  }
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:13.5px;letter-spacing:0.02em;
+    padding:14px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    border:1px solid transparent;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--spark);color:var(--ink);}
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(255,106,77,0.35);}
+  .btn-ghost{border-color:var(--line-dark);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper);}
+  .btn-dark{background:var(--ink);color:var(--paper);}
+  .btn-dark:hover{box-shadow:0 10px 24px rgba(21,18,31,0.25);}
+
+  /* signature: signal bars, noise settling into order */
+  .signal-box{
+    height:220px;display:flex;align-items:flex-end;gap:5px;
+    padding:18px;border:1px solid var(--line-dark);border-radius:16px;
+    background:linear-gradient(180deg, rgba(91,79,240,0.08), transparent);
+  }
+  .bar{
+    flex:1;min-width:3px;border-radius:3px 3px 0 0;
+    background:linear-gradient(180deg, var(--signal), #9E97FF);
+    animation-name:signal;
+    animation-duration:4.8s;
+    animation-iteration-count:infinite;
+    animation-timing-function:ease-in-out;
+  }
+  @keyframes signal{
+    0%   { height:var(--h1); }
+    30%  { height:var(--h2); }
+    55%  { height:var(--h3); }
+    78%  { height:var(--target); }
+    100% { height:var(--target); }
+  }
+  .signal-caption{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--muted-light);
+    margin-top:10px;letter-spacing:0.08em;text-transform:uppercase;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bar{animation:none;height:var(--target) !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ============ SERVICES ============ */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+    margin-top:52px;
+  }
+  @media (max-width:780px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--paper);padding:38px 36px;
+  }
+  .service-tag{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;
+    color:var(--spark);border:1px solid rgba(255,106,77,0.35);
+    display:inline-block;padding:3px 9px;border-radius:6px;margin-bottom:16px;
+  }
+  .service-card h3{font-size:22px;margin-bottom:10px;}
+  .service-card p{color:var(--muted);font-size:15.5px;max-width:44ch;}
+
+  /* ============ SECTION HEADS ============ */
+  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+  .head-row h2{font-size:clamp(28px,3.4vw,38px);margin-top:10px;}
+
+  /* ============ DIGITAL PRODUCTS ============ */
+  .products{background:var(--paper-alt);}
+  .product-list{margin-top:48px;border-top:1px solid var(--line);}
+  .product-row{
+    display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;
+    padding:26px 4px;border-bottom:1px solid var(--line);
+  }
+  @media (max-width:640px){ .product-row{grid-template-columns:1fr;text-align:left;} }
+  .product-row h3{font-size:19px;margin-bottom:5px;}
+  .product-row p{color:var(--muted);font-size:14.5px;}
+  .price{font-family:var(--font-mono);font-size:16px;color:var(--signal);white-space:nowrap;}
+  .product-link{
+    font-family:var(--font-mono);font-size:13px;padding:10px 18px;
+    border:1px solid var(--ink);border-radius:999px;white-space:nowrap;
+  }
+  .product-link:hover{background:var(--ink);color:var(--paper);}
+
+  /* ============ PORTFOLIO ============ */
+  .work-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:52px;
+  }
+  @media (max-width:780px){ .work-grid{grid-template-columns:1fr;} }
+  .work-card{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:var(--paper);transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .work-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(21,18,31,0.08);}
+  .work-thumb{
+    height:180px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;color:#fff;
+    text-transform:uppercase;
+  }
+  .work-thumb.c1{background:linear-gradient(135deg,#5B4FF0,#211C33);}
+  .work-thumb.c2{background:linear-gradient(135deg,#FF6A4D,#5B4FF0);}
+  .work-thumb.c3{background:linear-gradient(135deg,#211C33,#6F6C82);}
+  .work-thumb.c4{background:linear-gradient(135deg,#9E97FF,#FF6A4D);}
+  .work-body{padding:22px 24px 26px;}
+  .work-body h3{font-size:19px;margin-bottom:6px;}
+  .work-body p{color:var(--muted);font-size:14.5px;margin-bottom:14px;}
+  .work-body a{font-family:var(--font-mono);font-size:12.5px;color:var(--signal);}
+  .work-body a:hover{color:var(--spark);}
+
+  /* ============ CONSULTATION CTA ============ */
+  .consult{
+    background:var(--ink);color:var(--paper);text-align:center;
+  }
+  .consult h2{font-size:clamp(28px,4vw,42px);max-width:22ch;margin:18px auto 30px;}
+  .consult .eyebrow{display:block;text-align:center;}
+
+  /* ============ CONNECT ============ */
+  .connect{background:var(--paper);}
+  .connect-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-top:52px;
+  }
+  @media (max-width:900px){ .connect-grid{grid-template-columns:repeat(2,1fr);} }
+  .connect-card{
+    background:var(--paper);padding:32px 26px;display:flex;flex-direction:column;gap:14px;
+    transition:background .15s ease;
+  }
+  .connect-card:hover{background:var(--paper-alt);}
+  .badge{
+    width:42px;height:42px;border-radius:10px;background:var(--ink);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:13px;font-weight:500;
+  }
+  .connect-card h3{font-size:16.5px;}
+  .connect-card p{font-family:var(--font-mono);font-size:13px;color:var(--muted);word-break:break-word;}
+  .connect-card .go{font-family:var(--font-mono);font-size:12.5px;color:var(--signal);margin-top:auto;}
+  .connect-card:hover .go{color:var(--spark);}
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--ink-soft);color:var(--muted-light);
+    padding:34px 0;font-family:var(--font-mono);font-size:12.5px;
+  }
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <div class="mark"><span class="dot"></span>Hadjara Kime</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#work">Work</a>
+      <a href="#connect">Connect</a>
+      <a class="nav-cta" href="#consult">Book a Call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow on-dark">Communication · Branding · AI · Creativity</span>
+      <h1>Clarity is a <em>design decision.</em></h1>
+      <p class="hero-sub">I'm Hadjara Kime. I help founders and brands turn scattered ideas into
+      communication systems — built on strategy, story, and AI — that people actually understand.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#consult">Book a Consultation →</a>
+        <a class="btn btn-ghost" href="#work">See the Work</a>
+      </div>
+    </div>
+    <div>
+      <div class="signal-box" id="signalBox"></div>
+      <p class="signal-caption">Noise → Signal → Brand</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section-pad" id="services">
+  <div class="wrap">
+    <span class="eyebrow">Services</span>
+    <div class="head-row"><h2>What I do</h2></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-tag">Brand</span>
+        <h3>Brand Strategy &amp; Identity</h3>
+        <p>Positioning, naming, voice, and visual systems built to hold up under scrutiny — not just look good on day one.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-tag">AI</span>
+        <h3>AI-Powered Content Systems</h3>
+        <p>Custom prompt systems and content workflows that scale your voice across channels without flattening it.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-tag">Comms</span>
+        <h3>Communication Consulting</h3>
+        <p>Messaging audits, pitch narratives, and internal comms that make complex ideas land with the right people.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-tag">Creative</span>
+        <h3>Creative Direction</h3>
+        <p>Campaign concepts and art direction, carried from first idea through to final execution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIGITAL PRODUCTS ============ -->
+<section class="section-pad products" id="products">
+  <div class="wrap">
+    <span class="eyebrow">Digital Products</span>
+    <div class="head-row"><h2>Templates &amp; tools</h2></div>
+    <div class="product-list">
+      <div class="product-row">
+        <div>
+          <h3>Brand Voice Starter Kit</h3>
+          <p>A Notion template to define tone, vocabulary, and messaging pillars in an afternoon.</p>
+        </div>
+        <span class="price">$19</span>
+        <a class="product-link" href="#">Get it</a>
+      </div>
+      <div class="product-row">
+        <div>
+          <h3>AI Prompt Library for Brand Communicators</h3>
+          <p>50+ tested prompts for content, positioning, and campaign ideation.</p>
+        </div>
+        <span class="price">$29</span>
+        <a class="product-link" href="#">Get it</a>
+      </div>
+      <div class="product-row">
+        <div>
+          <h3>Pitch Deck Framework</h3>
+          <p>A slide-by-slide structure for pitches that need to make a complex idea simple, fast.</p>
+        </div>
+        <span class="price">$15</span>
+        <a class="product-link" href="#">Get it</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="section-pad" id="work">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio</span>
+    <div class="head-row"><h2>Selected work</h2></div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb c1">Project 01</div>
+        <div class="work-body">
+          <h3>Project name</h3>
+          <p>One line on the brand, the problem, and what you delivered.</p>
+          <a href="#">View case →</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb c2">Project 02</div>
+        <div class="work-body">
+          <h3>Project name</h3>
+          <p>One line on the brand, the problem, and what you delivered.</p>
+          <a href="#">View case →</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb c3">Project 03</div>
+        <div class="work-body">
+          <h3>Project name</h3>
+          <p>One line on the brand, the problem, and what you delivered.</p>
+          <a href="#">View case →</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb c4">Project 04</div>
+        <div class="work-body">
+          <h3>Project name</h3>
+          <p>One line on the brand, the problem, and what you delivered.</p>
+          <a href="#">View case →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOK CONSULTATION ============ -->
+<section class="section-pad consult" id="consult">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Book a Consultation</span>
+    <h2>Have a brand problem you can't quite name yet? Let's talk it through.</h2>
+    <a class="btn btn-primary" href="https://calendly.com/your-link" target="_blank" rel="noopener">Book a 30-min Call →</a>
+  </div>
+</section>
+
+<!-- ============ CONNECT ============ -->
+<section class="section-pad connect" id="connect">
+  <div class="wrap">
+    <span class="eyebrow">Connect</span>
+    <div class="head-row"><h2>Let's talk</h2></div>
+    <div class="connect-grid">
+      <a class="connect-card" href="https://wa.me/234XXXXXXXXX" target="_blank" rel="noopener">
+        <div class="badge">WA</div>
+        <h3>WhatsApp</h3>
+        <p>+234 XXX XXX XXXX</p>
+        <span class="go">Message me →</span>
+      </a>
+      <a class="connect-card" href="mailto:hello@hadjarakime.com">
+        <div class="badge">@</div>
+        <h3>Email</h3>
+        <p>hello@hadjarakime.com</p>
+        <span class="go">Send an email →</span>
+      </a>
+      <a class="connect-card" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">
+        <div class="badge">in</div>
+        <h3>LinkedIn</h3>
+        <p>/in/your-handle</p>
+        <span class="go">Connect →</span>
+      </a>
+      <a class="connect-card" href="https://fiverr.com/your-handle" target="_blank" rel="noopener">
+        <div class="badge">Fv</div>
+        <h3>Fiverr</h3>
+        <p>@your-handle</p>
+        <span class="go">Hire me →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year"></span> Hadjara Kime</span>
+    <span>Communication · Branding · AI · Creativity</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Build the signature "noise settling into signal" bars
+  (function(){
+    var box = document.getElementById('signalBox');
+    var count = 28;
+    var target = 55; // % height all bars settle to — the "order" state
+    for (var i = 0; i < count; i++){
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      var h1 = 8 + Math.random() * 80;
+      var h2 = 8 + Math.random() * 80;
+      var h3 = 8 + Math.random() * 80;
+      bar.style.setProperty('--h1', h1 + '%');
+      bar.style.setProperty('--h2', h2 + '%');
+      bar.style.setProperty('--h3', h3 + '%');
+      bar.style.setProperty('--target', target + '%');
+      bar.style.animationDelay = (Math.random() * 1.2) + 's';
+      bar.style.animationDuration = (4.2 + Math.random() * 1.4) + 's';
+      box.appendChild(bar);
+    }
+  })();
+</script>
+
+</body>
+</html>
